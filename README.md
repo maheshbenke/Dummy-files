@@ -9,6 +9,18 @@
 # One 1 MB file every 60 seconds for 20 minutes, into D:\Test
 .\DummyFiles.ps1 -Path D:\Test -DurationMinutes 20 -IntervalSeconds 60
 
+# Disk throughput: 50 MB/s
+.\DummyFiles.ps1 -Size 1GB -MaxBytesPerSecond 50MB -WriteThrough
+
+# IOPS: 500 writes of 4 KB per second (about 2 MB/s)
+.\DummyFiles.ps1 -Size 100MB -BlockSize 4KB -MaxIOPS 500 -WriteThrough
+
+# Same throughput cap expressed per minute
+.\DummyFiles.ps1 -Size 100MB -Count 10 -MaxBytesPerMinute 300MB
+
+# 30 files per minute (one every 2 seconds) for 10 minutes
+.\DummyFiles.ps1 -FilesPerMinute 30 -DurationMinutes 10
+
 # Preview, then delete files older than a date/time (local time)
 .\DummyFiles.ps1 -Path D:\Test -Cleanup -OlderThan "2026-12-29 18:00" -WhatIf
 .\DummyFiles.ps1 -Path D:\Test -Cleanup -OlderThan (Get-Date).AddHours(-2)
